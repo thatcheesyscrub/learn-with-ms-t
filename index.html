@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms T — English Language & Literature Tutoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #3a2a17;
+    --ink-soft: #5b4428;
+    --accent: #7a1f12;
+    --gold: #93702f;
+    --edge: #6b4a23;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    background:
+      radial-gradient(circle at 30% 20%, #2a2622 0%, #15110d 70%);
+    min-height:100%;
+    font-family:'IM Fell English', Georgia, serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:40px 16px;
+    display:flex;
+    justify-content:center;
+  }
+
+  /* ---- Parchment sheet ---- */
+  .scroll{
+    position:relative;
+    width:100%;
+    max-width:680px;
+    padding:72px 64px 64px;
+    isolation:isolate;
+    filter:drop-shadow(0 28px 50px rgba(0,0,0,.55));
+  }
+
+  /* torn / aged parchment fill, displaced for rough edges */
+  .scroll::before{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    z-index:-2;
+    border-radius:14px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.18), rgba(255,255,255,0) 55%),
+      radial-gradient(140% 120% at 80% 110%, rgba(95,57,20,.55), rgba(95,57,20,0) 60%),
+      radial-gradient(160% 130% at 8% 95%, rgba(70,42,15,.5), rgba(70,42,15,0) 55%),
+      radial-gradient(circle at 22% 28%, rgba(120,80,30,.18), transparent 40%),
+      radial-gradient(circle at 70% 65%, rgba(120,80,30,.16), transparent 42%),
+      linear-gradient(160deg, #efdcb4 0%, #e6cb9b 30%, #ddbf86 60%, #cda968 100%);
+    filter:url(#torn);
+    box-shadow: inset 0 0 70px rgba(80,48,16,.55),
+                inset 0 0 18px rgba(60,36,12,.5);
+  }
+
+  /* fibrous paper grain overlay */
+  .scroll::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    z-index:-1;
+    border-radius:14px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/></svg>");
+    mix-blend-mode:multiply;
+    filter:url(#torn);
+    pointer-events:none;
+  }
+
+  .crier{
+    text-align:center;
+    color:var(--accent);
+    font-family:'Cinzel Decorative', serif;
+    font-weight:900;
+    font-size:clamp(30px, 7vw, 46px);
+    letter-spacing:.04em;
+    line-height:1.05;
+    text-shadow:1px 1px 0 rgba(255,255,255,.25);
+    margin-bottom:6px;
+  }
+  .crier .small{ display:block; font-size:.42em; letter-spacing:.5em; color:var(--ink-soft); margin-top:10px; text-transform:uppercase; }
+
+  .rule{
+    border:none;
+    height:2px;
+    margin:18px auto 28px;
+    width:78%;
+    background:linear-gradient(90deg, transparent, var(--edge) 18%, var(--accent) 50%, var(--edge) 82%, transparent);
+  }
+  .rule.tight{ margin:16px auto 18px; width:60%; }
+
+  .hook{
+    font-size:clamp(17px,2.3vw,20px);
+    line-height:1.7;
+  }
+  .hook li{
+    list-style:none;
+    position:relative;
+    padding-left:34px;
+    margin-bottom:11px;
+  }
+  .hook li::before{
+    content:"\2766"; /* floral heart bullet */
+    position:absolute;
+    left:0; top:-2px;
+    color:var(--accent);
+    font-size:20px;
+  }
+
+  .summon{
+    font-size:clamp(18px,2.5vw,21px);
+    line-height:1.7;
+    margin:20px 0 4px;
+    font-style:italic;
+  }
+  .summon strong{ font-style:normal; color:var(--accent); font-weight:700; }
+
+  h2{
+    font-family:'Pirata One', 'Cinzel Decorative', serif;
+    font-weight:400;
+    text-align:center;
+    color:var(--ink);
+    font-size:clamp(26px,4vw,34px);
+    margin:30px 0 4px;
+    letter-spacing:.02em;
+  }
+
+  .creds{ font-size:clamp(16px,2.2vw,18.5px); line-height:1.65; }
+  .creds li{
+    list-style:none;
+    position:relative;
+    padding-left:30px;
+    margin-bottom:9px;
+  }
+  .creds li::before{
+    content:"\2727"; /* sparkle */
+    position:absolute; left:2px; top:1px;
+    color:var(--gold);
+    font-size:17px;
+  }
+
+  .connect{
+    text-align:center;
+    margin-top:26px;
+    font-size:clamp(17px,2.4vw,20px);
+    line-height:1.8;
+  }
+  .connect .lead{ font-style:italic; margin-bottom:8px; }
+  .channel{ font-weight:700; color:var(--ink); }
+  .channel .meta{ display:block; font-size:.72em; font-style:italic; font-weight:400; color:var(--ink-soft); }
+
+  .fineprint{
+    margin-top:22px;
+    text-align:center;
+    font-size:clamp(14px,1.9vw,15.5px);
+    font-style:italic;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+
+  .seal{
+    text-align:center;
+    margin-top:26px;
+    font-family:'Cinzel Decorative', serif;
+    font-size:18px;
+    letter-spacing:.35em;
+    color:var(--accent);
+    text-transform:uppercase;
+  }
+
+  .cta-row{
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+    margin:16px 0 10px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    text-decoration:none;
+    font-family:'Cinzel Decorative', serif; font-weight:700;
+    font-size:clamp(15px,2vw,17px); letter-spacing:.03em;
+    padding:13px 24px; border-radius:9px;
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-wa{
+    background:linear-gradient(180deg,#8c2517,#6e1a0f);
+    color:#f4e6c7; border:1px solid #51140b;
+    box-shadow:0 5px 0 #4d1109, 0 9px 16px rgba(0,0,0,.32);
+  }
+  .btn-wa:hover{ transform:translateY(-2px); box-shadow:0 7px 0 #4d1109, 0 12px 20px rgba(0,0,0,.34); }
+  .btn-mail{
+    background:rgba(255,255,255,.28);
+    color:var(--accent); border:1.5px solid var(--accent);
+  }
+  .btn-mail:hover{ transform:translateY(-2px); background:rgba(255,255,255,.45); }
+  .channel a{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+
+  @media print{
+    html,body{ background:#fff; padding:0; }
+    .scroll{ filter:none; max-width:none; }
+    .scroll::before{ box-shadow:inset 0 0 60px rgba(80,48,16,.5); }
+  }
+
+  @media (max-width:520px){
+    .scroll{ padding:54px 30px 46px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SVG filter for torn parchment edges -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="torn">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.014" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <article class="scroll" role="document">
+    <div class="crier">
+      Hear ye, hear ye
+      <span class="small">A Proclamation</span>
+    </div>
+    <hr class="rule">
+
+    <ul class="hook">
+      <li>Stuck on subject&ndash;verb agreement?</li>
+      <li>Confused between argumentative and persuasive writing?</li>
+      <li>Anxious about framing the perfect thesis statement?</li>
+      <li>Wondering why sensory imagery matters in creative writing?</li>
+      <li>Keen to discover the art of inferencing?</li>
+    </ul>
+
+    <p class="summon">
+      Then look no further and head over to <strong>Ms T&rsquo;s</strong>. Explore the
+      skills to understand the answers to the above &mdash; and more&hellip;
+    </p>
+
+    <h2>Why Ms T?</h2>
+    <hr class="rule tight">
+    <ul class="creds">
+      <li>Over <strong>15 years</strong> of experience teaching &amp; tutoring O and A level students in English Language &amp; Literature, alongside high school in the USA.</li>
+      <li>Certified teacher from Teacher&rsquo;s College, Columbia University, NYC, USA.</li>
+      <li>Experienced with tips on mastering writing, comprehension, and analysis.</li>
+      <li>Expert at College Applications for the USA &amp; UK.</li>
+    </ul>
+
+    <div class="connect">
+      <div class="lead">Interested? Click to reach Ms T directly:</div>
+      <div class="cta-row">
+        <a class="btn btn-wa"
+           href="https://wa.me/923008446269?text=Hi%20Ms%20T%2C%20I%20saw%20your%20leaflet%20and%20I%20am%20interested%20in%20English%20tutoring.%20My%20name%20is%20___%2C%20grade%20___%2C%20and%20I%20would%20like%20help%20with%20___.">
+          Message on WhatsApp
+        </a>
+        <a class="btn btn-mail"
+           href="mailto:shakeliot@gmail.com?subject=Tutoring%20Enquiry&amp;body=Hi%20Ms%20T%2C%0D%0A%0D%0AI%20saw%20your%20leaflet%20and%20I%20am%20interested%20in%20English%20tutoring.%0D%0A%0D%0AStudent%20name%20%26%20grade%3A%20%0D%0AFocus%20areas%20(writing%20%2F%20comprehension%20%2F%20college%20applications)%3A%20%0D%0APreferred%20days%20%26%20times%3A%20%0D%0A%0D%0AThank%20you!">
+          Email Ms T
+        </a>
+      </div>
+      <div class="channel">
+        <a href="https://wa.me/923008446269">+92 300 844 6269</a> &middot;
+        <a href="mailto:shakeliot@gmail.com">shakeliot@gmail.com</a>
+        <span class="meta">Voice notes or texts only. All replies sent in the evenings.</span>
+      </div>
+    </div>
+
+    <p class="fineprint">
+      Limited slots available, hence a first come, first served process will apply.<br>
+      Only 9th grade and up students may apply.
+    </p>
+
+    <div class="seal">&#10086; Thank you &#10086;</div>
+  </article>
+
+</body>
+</html>
